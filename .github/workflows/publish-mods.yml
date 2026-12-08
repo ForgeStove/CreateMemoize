@@ -1,0 +1,46 @@
+name: Publish Mods
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Gradle Task
+        required: true
+        type: choice
+        default: publishMods
+        options:
+          - publishMods
+          - publishModrinth
+          - publishCurseforge
+
+concurrency:
+  group: publish-mods
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish Mods
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Grant execute permission to gradlew
+        run: chmod +x ./gradlew
+
+      - name: Run Gradle task
+        run: ./gradlew $GRADLE_TASK
+        env:
+          GRADLE_TASK: ${{ inputs.task }}
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}

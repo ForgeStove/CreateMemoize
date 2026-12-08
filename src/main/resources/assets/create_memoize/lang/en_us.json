@@ -1,0 +1,18 @@
+{
+	"create_memoize.config.category.vanilla": "Vanilla",
+	"create_memoize.config.category.create": "Create",
+	"create_memoize.config.option.vanilla.ingredientCache": "Ingredient cache",
+	"create_memoize.config.option.vanilla.ingredientCache.tooltip": "Caches and reuses resolved ingredients",
+	"create_memoize.config.option.create.sawRecipeCache": "Saw recipe cache",
+	"create_memoize.config.option.create.sawRecipeCache.tooltip": "Caches saw recipe lookups",
+	"create_memoize.config.option.create.deployerRecipeCache": "Deployer recipe cache",
+	"create_memoize.config.option.create.deployerRecipeCache.tooltip": "Caches deployer recipe lookups",
+	"create_memoize.config.option.create.emptyingRecipeCache": "Emptying recipe cache",
+	"create_memoize.config.option.create.emptyingRecipeCache.tooltip": "Caches the emptying recipe for the current item",
+	"create_memoize.config.option.create.beltOptimization": "Belt optimization",
+	"create_memoize.config.option.create.beltOptimization.tooltip": "Checks processing blocks above belt segments first, skips lookups for empty segments, and processes only items within range",
+	"create_memoize.config.option.create.fanProcessingTimer": "Fan processing timer",
+	"create_memoize.config.option.create.fanProcessingTimer.tooltip": "Times fan processing in memory",
+	"create_memoize.config.option.create.skipServerParticles": "Server particles",
+	"create_memoize.config.option.create.skipServerParticles.tooltip": "Skips ineffective particle generation on the server"
+}

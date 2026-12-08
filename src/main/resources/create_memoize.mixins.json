@@ -1,0 +1,17 @@
+{
+	"required": false,
+	"minVersion": "0",
+	"plugin": "io.github.forgestove.create_memoize.foundation.mixin.CCGMixinPlugin",
+	"package": "io.github.forgestove.create_memoize.foundation.mixin",
+	"mixins": [
+		"create.BeltInventoryMixin",
+		"create.DeployerRecipeCacheMixin",
+		"create.FanProcessingStateMixin",
+		"create.GenericItemEmptyingMixin",
+		"create.ItemEntitySaveMixin",
+		"create.SawRecipeCacheMixin",
+		"create.SequencedAssemblyRecipeAccessor",
+		"create.SkipParticleMixin",
+		"minecraft.IngredientCacheMixin"
+	]
+}

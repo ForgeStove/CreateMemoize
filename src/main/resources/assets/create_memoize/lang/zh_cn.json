@@ -1,0 +1,18 @@
+{
+	"create_memoize.config.category.vanilla": "原版",
+	"create_memoize.config.category.create": "机械动力",
+	"create_memoize.config.option.vanilla.ingredientCache": "配方缓存",
+	"create_memoize.config.option.vanilla.ingredientCache.tooltip": "缓存并复用已解析的配方",
+	"create_memoize.config.option.create.sawRecipeCache": "动力锯配方缓存",
+	"create_memoize.config.option.create.sawRecipeCache.tooltip": "缓存动力锯配方查询",
+	"create_memoize.config.option.create.deployerRecipeCache": "机械手配方缓存",
+	"create_memoize.config.option.create.deployerRecipeCache.tooltip": "缓存机械手配方查询",
+	"create_memoize.config.option.create.emptyingRecipeCache": "分液池配方缓存",
+	"create_memoize.config.option.create.emptyingRecipeCache.tooltip": "缓存当前物品的排液配方",
+	"create_memoize.config.option.create.beltOptimization": "传送带优化",
+	"create_memoize.config.option.create.beltOptimization.tooltip": "优先检查传送带上方的工作方块，跳过空段的查询，只处理目标范围内的物品",
+	"create_memoize.config.option.create.fanProcessingTimer": "鼓风机内存计时",
+	"create_memoize.config.option.create.fanProcessingTimer.tooltip": "在内存中记录鼓风机的处理时间",
+	"create_memoize.config.option.create.skipServerParticles": "跳过服务端粒子",
+	"create_memoize.config.option.create.skipServerParticles.tooltip": "跳过服务端上无效的粒子生成"
+}
