@@ -16,5 +16,6 @@ public class CMConfig {
 		public boolean beltOptimization = true;
 		public boolean fanProcessingTimer = true;
 		public boolean skipServerParticles = true;
+		public boolean factoryGaugeSummaryCache = true;
 	}
 }

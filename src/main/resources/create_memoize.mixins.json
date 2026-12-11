@@ -9,6 +9,7 @@
 		"create.FanProcessingStateMixin",
 		"create.GenericItemEmptyingMixin",
 		"create.ItemEntitySaveMixin",
+		"create.LogisticsManagerSummaryCacheMixin",
 		"create.SawRecipeCacheMixin",
 		"create.SequencedAssemblyRecipeAccessor",
 		"create.SkipParticleMixin",
