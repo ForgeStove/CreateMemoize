@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-public class CCGMixinPlugin implements IMixinConfigPlugin {
+public class MixinPlugin implements IMixinConfigPlugin {
 	private static final Logger LOGGER = LogUtils.getLogger();
 	private static final String DESCRIPTOR = Type.getDescriptor(MixinCondition.class);
 	private static final Map<String, Boolean> CACHE = new ConcurrentHashMap<>();
@@ -62,7 +62,7 @@ public class CCGMixinPlugin implements IMixinConfigPlugin {
 	}
 	private static @Nullable ModConditions readAnnotation(String className, boolean warnIfMissing) {
 		String path = "/" + className.replace('.', '/') + ".class";
-		try (InputStream in = CCGMixinPlugin.class.getResourceAsStream(path)) {
+		try (InputStream in = MixinPlugin.class.getResourceAsStream(path)) {
 			if (in == null) {
 				if (warnIfMissing) LOGGER.warn("Failed to read mixin class bytes: {}", className);
 				return null;
@@ -100,7 +100,7 @@ public class CCGMixinPlugin implements IMixinConfigPlugin {
 	}
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-		return CACHE.computeIfAbsent(mixinClassName, CCGMixinPlugin::satisfiesModCondition);
+		return CACHE.computeIfAbsent(mixinClassName, MixinPlugin::satisfiesModCondition);
 	}
 	@Override
 	public void acceptTargets(Set<String> myTargets, Set<String> otherTargets) {}
