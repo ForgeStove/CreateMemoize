@@ -7,6 +7,8 @@
 	"create_memoize.config.option.create.deployerRecipeCache.tooltip": "缓存机械手配方查询",
 	"create_memoize.config.option.create.emptyingRecipeCache": "分液池配方缓存",
 	"create_memoize.config.option.create.emptyingRecipeCache.tooltip": "缓存当前物品的排液配方",
+	"create_memoize.config.option.create.factoryGaugeInactivePanelSkip": "跳过未激活工厂仪表面板",
+	"create_memoize.config.option.create.factoryGaugeInactivePanelSkip.tooltip": "跳过未使用仪表槽位的库存检查和下单逻辑",
 	"create_memoize.config.option.create.factoryGaugeSummaryCache": "工厂仪表汇总缓存",
 	"create_memoize.config.option.create.factoryGaugeSummaryCache.tooltip": "链接仓库内容不变时复用网络的库存汇总",
 	"create_memoize.config.option.create.fanProcessingTimer": "鼓风机内存计时",

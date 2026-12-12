@@ -7,6 +7,8 @@
 	"create_memoize.config.option.create.deployerRecipeCache.tooltip": "Caches deployer recipe lookups",
 	"create_memoize.config.option.create.emptyingRecipeCache": "Emptying recipe cache",
 	"create_memoize.config.option.create.emptyingRecipeCache.tooltip": "Caches the emptying recipe for the current item",
+	"create_memoize.config.option.create.factoryGaugeInactivePanelSkip": "Skip inactive factory panels",
+	"create_memoize.config.option.create.factoryGaugeInactivePanelSkip.tooltip": "Skips stock checks and requests for unused factory gauge slots",
 	"create_memoize.config.option.create.factoryGaugeSummaryCache": "Factory gauge summary cache",
 	"create_memoize.config.option.create.factoryGaugeSummaryCache.tooltip": "Reuses a network's stock summary until the linked inventories change",
 	"create_memoize.config.option.create.fanProcessingTimer": "Fan processing timer",

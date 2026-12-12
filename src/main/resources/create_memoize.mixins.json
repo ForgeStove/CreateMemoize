@@ -6,6 +6,7 @@
 	"mixins": [
 		"create.BeltInventoryMixin",
 		"create.DeployerRecipeCacheMixin",
+		"create.FactoryPanelBehaviourTickMixin",
 		"create.FanProcessingStateMixin",
 		"create.GenericItemEmptyingMixin",
 		"create.ItemEntitySaveMixin",

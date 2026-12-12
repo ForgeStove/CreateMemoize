@@ -36,6 +36,7 @@ The config is server-side. Options are grouped into two categories:
 | Create   | Fan processing timer  | Times fan processing in memory                                                                                              |
 | Create   | Server particles      | Skips ineffective particle generation on the server                                                                         |
 | Create   | Factory gauge summary | Reuses a network's stock summary until the linked inventories change                                                        |
+| Create   | Inactive panel skip   | Skips stock checks and requests for unused factory gauge slots                                                              |
 
 ## Requirements
 

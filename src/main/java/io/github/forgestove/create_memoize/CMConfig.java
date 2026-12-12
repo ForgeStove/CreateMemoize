@@ -17,5 +17,6 @@ public class CMConfig {
 		public boolean fanProcessingTimer = true;
 		public boolean skipServerParticles = true;
 		public boolean factoryGaugeSummaryCache = true;
+		public boolean factoryGaugeInactivePanelSkip = true;
 	}
 }
