@@ -1,4 +1,8 @@
-![Logo](.idea/icon.png)
+<!--suppress HtmlDeprecatedAttribute -->
+<p align="center">
+  <!--suppress CheckImageSize -->
+  <img src=".idea/icon.png" alt="Logo" width="200">
+</p>
 
 [![CurseForge](https://img.shields.io/curseforge/dt/1866968?logo=curseforge&label=&suffix=%20&style=flat&color=242629&labelColor=e04e14&logoColor=1c1c1c)](https://www.curseforge.com/minecraft/mc-mods/create-memoize)
 [![License](https://img.shields.io/github/license/ForgeStove/CreateMemoize?style=flat&color=900c3f)](https://github.com/ForgeStove/CreateMemoize?tab=readme-ov-file#MIT-1-ov-file)
