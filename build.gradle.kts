@@ -57,10 +57,9 @@ repositories {
 	maven("https://maven.createmod.net") // Create, Ponder, Flywheel
 	maven("https://mvn.devos.one/snapshots") // Registrate
 	maven("https://maven.ryanhcode.dev/releases") // Aeronautics
-	maven("https://maven.blamejared.com") // JEI, Veil, Ars Nouveau
+	maven("https://maven.blamejared.com") // JEI, Veil
 	maven("https://maven.terraformersmc.com") // EMI
 	maven("https://api.modrinth.com/maven") { content { includeGroup("maven.modrinth") } } // Modrinth
-	maven("https://dl.zznty.ru/maven") // Create Factory Abstractions
 }
 dependencies {
 	implementation("io.github.forgestove:flexconfig:${p("loader")}-${p("mcVersion")}-${p("flexConfigVersion")}")?.let { jarJar(it) }
