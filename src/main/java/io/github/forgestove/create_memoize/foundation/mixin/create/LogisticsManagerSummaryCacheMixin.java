@@ -12,14 +12,15 @@ import java.util.UUID;
 import java.util.concurrent.Callable;
 @Mixin(LogisticsManager.class)
 public abstract class LogisticsManagerSummaryCacheMixin {
-	// Keep Create's cache, expiry and error handling. Only check versions on a real miss.
 	@ModifyArg(
-		method = "getSummaryOfNetwork",
-		at = @At(value = "INVOKE", target = "Lcom/google/common/cache/Cache;get(Ljava/lang/Object;Ljava/util/concurrent/Callable;)Ljava/lang/Object;"),
-		index = 1
+		method = "getSummaryOfNetwork", at = @At(
+		value = "INVOKE", target = "Lcom/google/common/cache/Cache;get(Ljava/lang/Object;Ljava/util/concurrent/Callable;)Ljava/lang/Object;"
+	), index = 1
 	)
 	private static Callable<InventorySummary> cacheSummaryLoader(
-		Callable<InventorySummary> loader, @Local(argsOnly = true) UUID freqId, @Local(argsOnly = true) boolean accurate
+		Callable<InventorySummary> loader,
+		@Local(argsOnly = true) UUID freqId,
+		@Local(argsOnly = true) boolean accurate
 	) {
 		if (!CM.serverConfig.create.factoryGaugeSummaryCache) return loader;
 		return () -> LogisticsSummaryCache.get(freqId, accurate, loader);

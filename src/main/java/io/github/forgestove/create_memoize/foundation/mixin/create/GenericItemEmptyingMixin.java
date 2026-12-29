@@ -14,10 +14,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.Optional;
 @Mixin(GenericItemEmptying.class)
 public abstract class GenericItemEmptyingMixin {
-	// Leave the surrounding method and any expression modifiers (e.g. keg pouring) intact.
-	@WrapOperation(method = {"canItemBeEmptied", "emptyItem"}, at = @At(value = "INVOKE", target = RecipeLookupCache.FIND))
+	@WrapOperation(
+		method = {"canItemBeEmptied", "emptyItem"}, at = @At(
+		value = "INVOKE",
+		target = "Lcom/simibubi/create/AllRecipeTypes;find(Lnet/minecraft/world/item/crafting/RecipeInput;Lnet/minecraft/world/level/Level;)Ljava/util/Optional;"
+	)
+	)
 	private static Optional<RecipeHolder<?>> cachedEmptyingLookup(
-		AllRecipeTypes type, RecipeInput input, Level level, Operation<Optional<RecipeHolder<?>>> original
+		AllRecipeTypes type,
+		RecipeInput input,
+		Level level,
+		Operation<Optional<RecipeHolder<?>>> original
 	) {
 		if (!CM.serverConfig.create.emptyingRecipeCache) return original.call(type, input, level);
 		return RecipeLookupCache.find(type, input, level, original);

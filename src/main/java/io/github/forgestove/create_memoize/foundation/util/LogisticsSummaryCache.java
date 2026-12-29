@@ -14,8 +14,7 @@ import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.TimeUnit;
 public class LogisticsSummaryCache {
-	private static final Cache<Key, Entry> CACHE = CacheBuilder.newBuilder()
-		.maximumSize(512).expireAfterWrite(1, TimeUnit.MINUTES).build();
+	private static final Cache<Key, Entry> CACHE = CacheBuilder.newBuilder().maximumSize(512).expireAfterWrite(1, TimeUnit.MINUTES).build();
 	public static InventorySummary get(UUID freqId, boolean accurate, Callable<InventorySummary> loader) throws Exception {
 		var key = new Key(freqId, accurate);
 		var stamp = computeStamp(freqId);
@@ -25,12 +24,10 @@ public class LogisticsSummaryCache {
 		}
 		var entry = CACHE.getIfPresent(key);
 		if (entry != null) {
-			// Create deducts orders directly from its accurate summary before the next refresh.
 			if (stamp.equals(entry.stamp) && entry.total == entry.value.getTotalCount()) return entry.value;
 			CACHE.invalidate(key);
 		}
 		var value = loader.call();
-		// The total stops tracking changes at the infinite-stock threshold.
 		if (value != null && value != InventorySummary.EMPTY && value.getTotalCount() < BigItemStack.INF)
 			CACHE.put(key, new Entry(stamp, value, value.getTotalCount()));
 		return value;
@@ -40,8 +37,6 @@ public class LogisticsSummaryCache {
 		long xor = 0;
 		var count = 0;
 		for (LogisticallyLinkedBehaviour link : LogisticallyLinkedBehaviour.getAllPresent(freqId, false)) {
-			// Add-ons such as Stock Bridge can supply their own summary without changing a
-			// packager inventory. An unknown contributor makes the entire network uncacheable.
 			if (link.getClass() != LogisticallyLinkedBehaviour.class || link.blockEntity.getClass() != PackagerLinkBlockEntity.class)
 				return null;
 			PackagerBlockEntity packager = ((PackagerLinkBlockEntity) link.blockEntity).getPackager();
@@ -54,8 +49,7 @@ public class LogisticsSummaryCache {
 			hash = mix(hash * 31 + versioned.getId());
 			hash = mix(hash * 31 + versioned.getVersion());
 			IdentifiedInventory identified = packager.targetInventory.getIdentifiedInventory();
-			if (identified != null && identified.identifier() != null)
-				hash = mix(hash * 31 + identified.identifier().hashCode());
+			if (identified != null && identified.identifier() != null) hash = mix(hash * 31 + identified.identifier().hashCode());
 			sum += hash;
 			xor ^= Long.rotateLeft(hash, 17) + count;
 			count++;

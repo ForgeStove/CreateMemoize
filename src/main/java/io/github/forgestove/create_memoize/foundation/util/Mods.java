@@ -1,11 +1,9 @@
 package io.github.forgestove.create_memoize.foundation.util;
 import io.github.forgestove.create_memoize.CM;
 import net.createmod.catnip.registry.RegisteredObjectsHelper;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.fml.loading.LoadingModList;
 
 import java.util.Locale;
@@ -14,25 +12,15 @@ import java.util.function.Supplier;
 public enum Mods {
 	cm(CM.ID),
 	create;
-	private final String id;
-	private volatile boolean loaded;
+	public final String id;
 	Mods() {
 		id = name().toLowerCase(Locale.ROOT);
 	}
 	Mods(String id) {
 		this.id = id;
 	}
-	public String id() {
-		return id;
-	}
-	public Block getBlock(String id) {
-		return BuiltInRegistries.BLOCK.get(rl(id));
-	}
 	public ResourceLocation rl(String path) {
 		return CommonUtil.getRes(id, path);
-	}
-	public Item getItem(String id) {
-		return BuiltInRegistries.ITEM.get(rl(id));
 	}
 	public boolean contains(ItemLike entry) {
 		if (!isLoaded()) return false;
@@ -40,8 +28,7 @@ public enum Mods {
 		return RegisteredObjectsHelper.getKeyOrThrow(asItem).getNamespace().equals(id);
 	}
 	public boolean isLoaded() {
-		if (!loaded) loaded = LoadingModList.get().getModFileById(id) != null;
-		return loaded;
+		return LoadingModList.get().getModFileById(id) != null;
 	}
 	public <T> Optional<T> runIfInstalled(Supplier<T> toRun) {
 		if (isLoaded()) return Optional.ofNullable(toRun.get());

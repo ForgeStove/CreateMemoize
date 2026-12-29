@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Entity.class)
 public abstract class ItemEntitySaveMixin {
-	// Also covers saveAsPassenger and direct snapshots. Flush even if the option just changed.
 	@Inject(method = "saveWithoutId", at = @At("HEAD"))
 	private void writeFanProcessingState(CompoundTag nbt, CallbackInfoReturnable<CompoundTag> cir) {
 		if ((Object) this instanceof ItemEntity item) FanProcessingStates.flush(item);

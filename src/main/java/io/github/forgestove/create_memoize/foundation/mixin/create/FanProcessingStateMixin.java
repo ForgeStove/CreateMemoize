@@ -18,7 +18,6 @@ public abstract class FanProcessingStateMixin {
 		var state = FanProcessingStates.get(entity);
 		if (state != null && state.type() == type) {
 			if (state.time() >= -1) return state.time() >= 0;
-			// Only -1 is terminal. Create retries the recipe check for lower values.
 			FanProcessingStates.flush(entity);
 		}
 		return original.call(entity, type);
@@ -34,7 +33,6 @@ public abstract class FanProcessingStateMixin {
 			if (state.type() == type) return state.decrement();
 			FanProcessingStates.flush(entity);
 		}
-		// Let Create initialize or resume the timer, including custom processing types.
 		int time = original.call(entity, type);
 		FanProcessingStates.remember(entity, type, time);
 		return time;

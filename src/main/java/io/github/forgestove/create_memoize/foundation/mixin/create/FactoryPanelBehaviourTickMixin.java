@@ -7,12 +7,16 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(FactoryPanelBehaviour.class)
 public abstract class FactoryPanelBehaviourTickMixin {
 	@WrapWithCondition(
-		method = "tick",
-		at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/logistics/factoryBoard/FactoryPanelBehaviour;tickStorageMonitor()V")
+		method = "tick", at = @At(
+		value = "INVOKE", target = "Lcom/simibubi/create/content/logistics/factoryBoard/FactoryPanelBehaviour;tickStorageMonitor()V"
+	)
 	)
 	private boolean shouldMonitorStorage(FactoryPanelBehaviour panel) {
-		// Let Create settle the empty filter once and keep its own promise ticking and dirty callback.
-		return !CM.serverConfig.create.factoryGaugeInactivePanelSkip || panel.active || panel.getWorld().isClientSide()
-			|| !panel.satisfied || !panel.promisedSatisfied || !panel.getFilter().isEmpty();
+		return !CM.serverConfig.create.factoryGaugeInactivePanelSkip
+			|| panel.active
+			|| panel.getWorld().isClientSide()
+			|| !panel.satisfied
+			|| !panel.promisedSatisfied
+			|| !panel.getFilter().isEmpty();
 	}
 }

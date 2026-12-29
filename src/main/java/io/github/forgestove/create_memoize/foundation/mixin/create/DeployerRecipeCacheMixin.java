@@ -14,10 +14,17 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.Optional;
 @Mixin(DeployerBlockEntity.class)
 public abstract class DeployerRecipeCacheMixin {
-	// Never cache the event result. Sequenced assembly and add-on priorities must run on every search.
-	@WrapOperation(method = "checkRecipe", at = @At(value = "INVOKE", target = RecipeLookupCache.FIND))
+	@WrapOperation(
+		method = "checkRecipe", at = @At(
+		value = "INVOKE",
+		target = "Lcom/simibubi/create/AllRecipeTypes;find(Lnet/minecraft/world/item/crafting/RecipeInput;Lnet/minecraft/world/level/Level;)Ljava/util/Optional;"
+	)
+	)
 	private Optional<RecipeHolder<?>> cachedDeployerLookup(
-		AllRecipeTypes type, RecipeInput input, Level level, Operation<Optional<RecipeHolder<?>>> original
+		AllRecipeTypes type,
+		RecipeInput input,
+		Level level,
+		Operation<Optional<RecipeHolder<?>>> original
 	) {
 		if (!CM.serverConfig.create.deployerRecipeCache) return original.call(type, input, level);
 		return RecipeLookupCache.find(type, input, level, original);
