@@ -69,18 +69,6 @@ dependencies {
 	compileOnly("net.createmod.ponder:ponder-${p("loader")}:${p("ponderVersion")}+mc${p("mcVersion")}")
 	compileOnly("com.tterrag.registrate:Registrate:${p("registrateVersion")}")
 	//endregion
-	//region Create Aeronautics
-	implementation("dev.simulated_team.simulated:simulated-${p("loader")}-${p("mcVersion")}:${p("areoVersion")}") { isTransitive = false }
-	implementation("dev.ryanhcode.offroad:offroad-${p("loader")}-${p("mcVersion")}:${p("areoVersion")}") { isTransitive = false }
-	implementation("dev.eriksonn.aeronautics:aeronautics-${p("loader")}-${p("mcVersion")}:${p("areoVersion")}") { isTransitive = false }
-	implementation("dev.ryanhcode.sable:sable-${p("loader")}-${p("mcVersion")}:${p("sableVersion")}") { isTransitive = false }
-	compileOnly("dev.ryanhcode.sable-companion:sable-companion-common-${p("mcVersion")}:${p("sableCompanionVersion")}")
-	//endregion
-	compileOnly("maven.modrinth:create-enchantment-industry:${p("ceiVersion")}")
-	compileOnly("maven.modrinth:create-dragons-plus:${p("dragonPlusVersion")}")
-	compileOnly("maven.modrinth:createfluidlogistic:${p("fluidlogisticVersion")}-mc${p("mcVersion")}")
-	compileOnly("maven.modrinth:createphantom:${p("phantomVersion")}")
-	compileOnly("maven.modrinth:create-mobile-packages:${p("mcVersion")}-${p("mobilePackagesVersion")}")
 	implementation("mezz.jei:jei-${p("mcVersion")}-${p("loader")}:${p("jeiVersion")}")
 	runtimeOnly("maven.modrinth:jade:${p("jadeVersion")}+${p("loader")}")
 	compileOnly("com.demonwav.mcdev:annotations:2.1.0")
@@ -93,14 +81,6 @@ publishMods {
 	version.set(project.version.toString())
 	displayName.set(version.get() + " for create ${p("createMinVersion")}")
 	modLoaders.addAll(p("loader"))
-//	modrinth {
-//		additionalFile(tasks.named<Jar>("sourcesJar")) { type.set(SOURCES_JAR) }
-//		accessToken.set(providers.environmentVariable("MODRINTH_TOKEN"))
-//		projectId.set("")
-//		minecraftVersions.add(p("mcVersion"))
-//		environment.set(SERVER_ONLY_CLIENT_OPTIONAL)
-//		requires("create")
-//	}
 	curseforge {
 		additionalFiles.from(tasks.named<Jar>("sourcesJar"))
 		accessToken.set(providers.environmentVariable("CURSEFORGE_TOKEN"))
