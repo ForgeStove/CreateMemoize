@@ -35,16 +35,16 @@ Every optimization has its own toggle in the config, so you can disable only the
 
 | Category | Option                      | Description                                                                                                                 |
 |----------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| Vanilla  | Ingredient cache            | Caches and reuses resolved ingredients                                                                                      |
-| Create   | Saw recipe cache            | Caches saw recipe lookups                                                                                                   |
-| Create   | Deployer recipe cache       | Caches deployer recipe lookups                                                                                              |
-| Create   | Emptying recipe cache       | Caches the emptying recipe for the current item                                                                             |
+| Vanilla  | Ingredient cache            | Indexes large vanilla ingredient lists and leaves custom ingredient matching to NeoForge                                    |
+| Create   | Saw recipe cache            | Caches saw input candidates and rechecks filters and add-on recipes                                                         |
+| Create   | Deployer recipe cache       | Caches standard lookups while preserving recipe search events and sequenced assembly                                        |
+| Create   | Emptying recipe cache       | Caches matching standard emptying recipes and preserves custom fluid handling                                               |
 | Create   | Belt optimization           | Checks processing blocks above belt segments first, skips lookups for empty segments, and processes only items within range |
 | Create   | Fan processing timer        | Records fan processing time in memory                                                                                       |
 | Create   | Skip server particles       | Skips ineffective particle generation on the server                                                                         |
-| Create   | Factory gauge summary cache | Reuses a network's stock summary while linked inventories stay unchanged                                                    |
-| Create   | Skip inactive panels        | Skips stock checks and request logic for unused factory gauge slots                                                         |
-| Create   | Contraption POI sync fix    | Updates POI data synchronously when contraptions remove blocks to avoid POI mismatch errors and desync                      |
+| Create   | Factory gauge summary cache | Reuses stock summaries only when all links use standard packagers with versioned inventories                                |
+| Create   | Skip inactive panels        | Skips repeated stock checks for inactive, settled panels while keeping request timers running                               |
+| Create   | Contraption POI sync fix    | Prevents contraptions from restoring stale points of interest when a removed block is replaced                              |
 
 ### Client
 

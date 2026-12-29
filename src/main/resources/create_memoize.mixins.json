@@ -13,8 +13,6 @@
 		"create.ItemEntitySaveMixin",
 		"create.LogisticsManagerSummaryCacheMixin",
 		"create.SawRecipeCacheMixin",
-		"create.SequencedAssemblyRecipeAccessor",
-		"create.ServerLevelPoiSyncMixin",
 		"create.SkipParticleMixin",
 		"minecraft.IngredientCacheMixin"
 	],

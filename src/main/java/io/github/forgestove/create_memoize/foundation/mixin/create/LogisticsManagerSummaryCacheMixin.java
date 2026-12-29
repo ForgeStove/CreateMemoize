@@ -1,34 +1,27 @@
 package io.github.forgestove.create_memoize.foundation.mixin.create;
-import com.google.common.cache.Cache;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.simibubi.create.content.logistics.packager.InventorySummary;
 import com.simibubi.create.content.logistics.packagerLink.LogisticsManager;
 import io.github.forgestove.create_memoize.CM;
 import io.github.forgestove.create_memoize.foundation.util.LogisticsSummaryCache;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 
 import java.util.UUID;
+import java.util.concurrent.Callable;
 @Mixin(LogisticsManager.class)
 public abstract class LogisticsManagerSummaryCacheMixin {
-	@Inject(method = "getSummaryOfNetwork", at = @At("HEAD"), cancellable = true)
-	private static void readCachedSummary(UUID freqId, boolean accurate, CallbackInfoReturnable<InventorySummary> cir) {
-		if (!CM.serverConfig.create.factoryGaugeSummaryCache) return;
-		Cache<UUID, InventorySummary> cache = accurate ? LogisticsManager.ACCURATE_SUMMARIES : LogisticsManager.SUMMARIES;
-		if (cache.getIfPresent(freqId) != null) {
-			LogisticsSummaryCache.clearPending();
-			return;
-		}
-		InventorySummary cached = LogisticsSummaryCache.lookup(freqId, accurate);
-		if (cached == null) return;
-		LogisticsSummaryCache.clearPending();
-		cache.put(freqId, cached);
-		cir.setReturnValue(cached);
-	}
-	@Inject(method = "getSummaryOfNetwork", at = @At("RETURN"))
-	private static void storeSummary(UUID freqId, boolean accurate, CallbackInfoReturnable<InventorySummary> cir) {
-		if (!CM.serverConfig.create.factoryGaugeSummaryCache) return;
-		LogisticsSummaryCache.end(freqId, accurate, cir.getReturnValue());
+	// Keep Create's cache, expiry and error handling. Only check versions on a real miss.
+	@ModifyArg(
+		method = "getSummaryOfNetwork",
+		at = @At(value = "INVOKE", target = "Lcom/google/common/cache/Cache;get(Ljava/lang/Object;Ljava/util/concurrent/Callable;)Ljava/lang/Object;"),
+		index = 1
+	)
+	private static Callable<InventorySummary> cacheSummaryLoader(
+		Callable<InventorySummary> loader, @Local(argsOnly = true) UUID freqId, @Local(argsOnly = true) boolean accurate
+	) {
+		if (!CM.serverConfig.create.factoryGaugeSummaryCache) return loader;
+		return () -> LogisticsSummaryCache.get(freqId, accurate, loader);
 	}
 }
