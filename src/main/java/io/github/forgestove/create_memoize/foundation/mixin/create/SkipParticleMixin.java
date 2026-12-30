@@ -17,7 +17,7 @@ public abstract class SkipParticleMixin extends SmartBlockEntity {
 	}
 	@WrapMethod(method = "spawnParticles")
 	private void skipServerParticles(ItemStack stack, Operation<Void> original) {
-		if (CM.serverConfig.create.skipServerParticles && level != null && !level.isClientSide) return;
+		if (CM.serverConfig.kinetics.skipServerParticles && level != null && !level.isClientSide) return;
 		original.call(stack);
 	}
 }

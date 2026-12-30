@@ -4,8 +4,8 @@ import io.github.forgestove.flexconfig.api.annotation.Category;
 import io.github.forgestove.flexconfig.api.annotation.Config;
 @Config(id = CM.ID, type = ConfigType.CLIENT)
 public class CMClientConfig {
-	@Category public Create create = new Create();
-	public static class Create {
+	@Category public Contraptions contraptions = new Contraptions();
+	public static class Contraptions {
 		public boolean contraptionMemoryLeakFix = true;
 	}
 }

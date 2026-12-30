@@ -25,7 +25,7 @@ public abstract class SawRecipeCacheMixin {
 	@Unique private ItemStack cm$input = ItemStack.EMPTY;
 	@WrapOperation(method = "getRecipes", at = @At(value = "INVOKE", target = "Ljava/util/List;stream()Ljava/util/stream/Stream;"))
 	private Stream<RecipeHolder<?>> cachedSawCandidates(List<RecipeHolder<?>> recipes, Operation<Stream<RecipeHolder<?>>> original) {
-		if (!CM.serverConfig.create.sawRecipeCache) return original.call(recipes);
+		if (!CM.serverConfig.recipes.sawRecipeCache) return original.call(recipes);
 		var input = inventory.getStackInSlot(0);
 		if (cm$source == null || cm$source.get() != recipes || !ItemStack.matches(cm$input, input)) {
 			var candidates = new ArrayList<RecipeHolder<?>>();

@@ -20,7 +20,7 @@ public enum Mods {
 		this.id = id;
 	}
 	public ResourceLocation rl(String path) {
-		return CommonUtil.getRes(id, path);
+		return ResourceLocation.fromNamespaceAndPath(id, path);
 	}
 	public boolean contains(ItemLike entry) {
 		if (!isLoaded()) return false;

@@ -12,7 +12,7 @@ public abstract class FactoryPanelBehaviourTickMixin {
 	)
 	)
 	private boolean shouldMonitorStorage(FactoryPanelBehaviour panel) {
-		return !CM.serverConfig.create.factoryGaugeInactivePanelSkip
+		return !CM.serverConfig.logistics.factoryGaugeInactivePanelSkip
 			|| panel.active
 			|| panel.getWorld().isClientSide()
 			|| !panel.satisfied

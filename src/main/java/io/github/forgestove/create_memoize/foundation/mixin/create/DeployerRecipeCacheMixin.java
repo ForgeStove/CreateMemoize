@@ -26,7 +26,7 @@ public abstract class DeployerRecipeCacheMixin {
 		Level level,
 		Operation<Optional<RecipeHolder<?>>> original
 	) {
-		if (!CM.serverConfig.create.deployerRecipeCache) return original.call(type, input, level);
+		if (!CM.serverConfig.recipes.deployerRecipeCache) return original.call(type, input, level);
 		return RecipeLookupCache.find(type, input, level, original);
 	}
 }

@@ -27,7 +27,7 @@ public abstract class ContraptionPoiFixMixin {
 		@Local(argsOnly = true) Level world,
 		@Local(name = "add") BlockPos add
 	) {
-		if (CM.serverConfig.create.contraptionPoiSyncFix && !world.getBlockState(add).isAir()) return Optional.empty();
+		if (CM.serverConfig.contraptions.contraptionPoiSyncFix && !world.getBlockState(add).isAir()) return Optional.empty();
 		return original.call(state);
 	}
 }

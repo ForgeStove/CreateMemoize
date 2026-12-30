@@ -22,7 +22,7 @@ public abstract class LogisticsManagerSummaryCacheMixin {
 		@Local(argsOnly = true) UUID freqId,
 		@Local(argsOnly = true) boolean accurate
 	) {
-		if (!CM.serverConfig.create.factoryGaugeSummaryCache) return loader;
+		if (!CM.serverConfig.logistics.factoryGaugeSummaryCache) return loader;
 		return () -> LogisticsSummaryCache.get(freqId, accurate, loader);
 	}
 }

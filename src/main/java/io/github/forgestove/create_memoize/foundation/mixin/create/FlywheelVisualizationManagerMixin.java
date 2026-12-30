@@ -12,6 +12,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class FlywheelVisualizationManagerMixin {
 	@Inject(method = "supportsVisualization", at = @At("HEAD"), cancellable = true)
 	private static void skipVirtualRenderWorld(@Nullable LevelAccessor level, CallbackInfoReturnable<Boolean> cir) {
-		if (CM.clientConfig.create.contraptionMemoryLeakFix && level instanceof VirtualRenderWorld) cir.setReturnValue(false);
+		if (CM.clientConfig.contraptions.contraptionMemoryLeakFix && level instanceof VirtualRenderWorld) cir.setReturnValue(false);
 	}
 }

@@ -23,7 +23,7 @@ public abstract class IngredientCacheMixin {
 	)
 	private ItemStack[] testWithCache(ItemStack[] items, ItemStack stack, @Cancellable CallbackInfoReturnable<Boolean> cir) {
 		var cached = cm$itemSet;
-		if (!CM.serverConfig.vanilla.ingredientCache || items.length < 8) {
+		if (!CM.serverConfig.recipes.ingredientCache || items.length < 8) {
 			if (cached != null) cm$itemSet = null;
 			return items;
 		}

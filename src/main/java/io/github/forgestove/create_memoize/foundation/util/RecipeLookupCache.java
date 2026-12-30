@@ -5,7 +5,7 @@ import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.equipment.sandPaper.SandPaperPolishingRecipe;
 import com.simibubi.create.content.fluids.transfer.EmptyingRecipe;
 import com.simibubi.create.content.kinetics.deployer.DeployerApplicationRecipe;
-import com.simibubi.create.content.kinetics.deployer.ItemApplicationRecipe;
+import com.simibubi.create.content.kinetics.deployer.ManualApplicationRecipe;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
@@ -16,6 +16,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import org.jetbrains.annotations.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Collection;
@@ -62,12 +63,11 @@ public class RecipeLookupCache {
 		var expected = switch (type) {
 			case EMPTYING -> EmptyingRecipe.class;
 			case DEPLOYING -> DeployerApplicationRecipe.class;
-			case ITEM_APPLICATION -> ItemApplicationRecipe.class;
+			case ITEM_APPLICATION -> ManualApplicationRecipe.class;
 			case SANDPAPER_POLISHING -> SandPaperPolishingRecipe.class;
 			default -> null;
 		};
 		if (expected == null) return false;
-		// A dynamic recipe earlier in the search order could supersede an otherwise valid cached hit.
 		for (var holder : manager.getAllRecipesFor(type.getType())) {
 			var recipe = holder.value();
 			if (recipe.getClass() != expected) return false;
@@ -76,7 +76,7 @@ public class RecipeLookupCache {
 		}
 		return true;
 	}
-	private record Key(AllRecipeTypes type, ResourceKey<Level> dimension, StackKey input, StackKey held) {}
+	private record Key(AllRecipeTypes type, ResourceKey<Level> dimension, StackKey input, @Nullable StackKey held) {}
 	private record StackKey(Item item, int count, DataComponentPatch patch) {
 		StackKey(ItemStack stack) {
 			this(stack.getItem(), stack.getCount(), stack.getComponentsPatch());

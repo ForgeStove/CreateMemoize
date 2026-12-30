@@ -33,21 +33,21 @@ Every optimization has its own toggle in the config, so you can disable only the
 
 ### Server
 
-| Category | Option                      | Description                                                                                                                 |
-|----------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------|
-| Vanilla  | Ingredient cache            | Indexes large vanilla ingredient lists and leaves custom ingredient matching to NeoForge                                    |
-| Create   | Saw recipe cache            | Caches saw input candidates and rechecks filters and add-on recipes                                                         |
-| Create   | Deployer recipe cache       | Caches standard lookups while preserving recipe search events and sequenced assembly                                        |
-| Create   | Emptying recipe cache       | Caches matching standard emptying recipes and preserves custom fluid handling                                               |
-| Create   | Belt optimization           | Checks processing blocks above belt segments first, skips lookups for empty segments, and processes only items within range |
-| Create   | Fan processing timer        | Records fan processing time in memory                                                                                       |
-| Create   | Skip server particles       | Skips ineffective particle generation on the server                                                                         |
-| Create   | Factory gauge summary cache | Reuses stock summaries only when all links use standard packagers with versioned inventories                                |
-| Create   | Skip inactive panels        | Skips repeated stock checks for inactive, settled panels while keeping request timers running                               |
-| Create   | Contraption POI sync fix    | Prevents contraptions from restoring stale points of interest when a removed block is replaced                              |
+| Category     | Option                      | Description                                                                                                                 |
+|--------------|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| Recipes      | Ingredient cache            | Indexes large vanilla ingredient lists and leaves custom ingredient matching to NeoForge                                    |
+| Recipes      | Saw recipe cache            | Caches saw input candidates and rechecks filters and add-on recipes                                                         |
+| Recipes      | Deployer recipe cache       | Caches standard lookups while preserving recipe search events and sequenced assembly                                        |
+| Recipes      | Emptying recipe cache       | Caches matching standard emptying recipes and preserves custom fluid handling                                               |
+| Kinetics     | Belt optimization           | Checks processing blocks above belt segments first, skips lookups for empty segments, and processes only items within range |
+| Kinetics     | Fan processing timer        | Records fan processing time in memory                                                                                       |
+| Kinetics     | Skip server particles       | Skips ineffective particle generation on the server                                                                         |
+| Logistics    | Factory gauge summary cache | Reuses stock summaries only when all links use standard packagers with versioned inventories                                |
+| Logistics    | Skip inactive panels        | Skips stock checks for inactive panels while keeping request timers and promises running                                    |
+| Contraptions | Contraption POI sync fix    | Prevents contraptions from restoring stale points of interest when a removed block is replaced                              |
 
 ### Client
 
-| Category | Option                      | Description                                                                                                                              |
-|----------|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
-| Create   | Contraption memory leak fix | Stops Flywheel from creating managers for client-side virtual render worlds and releases resources when contraption entities are removed |
+| Category     | Option                      | Description                                                                                                                              |
+|--------------|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| Contraptions | Contraption memory leak fix | Stops Flywheel from creating managers for client-side virtual render worlds and releases resources when contraption entities are removed |

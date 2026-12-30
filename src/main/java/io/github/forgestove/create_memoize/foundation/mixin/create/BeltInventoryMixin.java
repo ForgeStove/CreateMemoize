@@ -28,7 +28,7 @@ public abstract class BeltInventoryMixin {
 		BehaviourType<?> type,
 		Operation<BlockEntityBehaviour> original
 	) {
-		if (CM.serverConfig.create.beltOptimization && level != null && !level.getBlockState(pos).hasBlockEntity()) return null;
+		if (CM.serverConfig.kinetics.beltOptimization && level != null && !level.getBlockState(pos).hasBlockEntity()) return null;
 		return original.call(level, pos, type);
 	}
 	@WrapOperation(
@@ -44,7 +44,7 @@ public abstract class BeltInventoryMixin {
 		Operation<TransportedItemStackHandlerBehaviour> original,
 		@Local(name = "processingBehaviour") BeltProcessingBehaviour processingBehaviour
 	) {
-		if (CM.serverConfig.create.beltOptimization && processingBehaviour == null) return null;
+		if (CM.serverConfig.kinetics.beltOptimization && processingBehaviour == null) return null;
 		return original.call(inventory, segment);
 	}
 	@ModifyExpressionValue(
@@ -56,6 +56,6 @@ public abstract class BeltInventoryMixin {
 		@Local(argsOnly = true, ordinal = 1) float maxDistanceToPosition,
 		@Local(name = "transported") TransportedItemStack transported
 	) {
-		return removed || CM.serverConfig.create.beltOptimization && Math.abs(position - transported.beltPosition) >= maxDistanceToPosition;
+		return removed || CM.serverConfig.kinetics.beltOptimization && Math.abs(position - transported.beltPosition) >= maxDistanceToPosition;
 	}
 }

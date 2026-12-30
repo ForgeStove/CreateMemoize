@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class EntityClientRemovalMixin {
 	@Inject(method = "onClientRemoval", at = @At("HEAD"))
 	private void releaseClientContraption(CallbackInfo ci) {
-		if (!CM.clientConfig.create.contraptionMemoryLeakFix) return;
+		if (!CM.clientConfig.contraptions.contraptionMemoryLeakFix) return;
 		var self = (Entity) (Object) this;
 		if (!(self instanceof AbstractContraptionEntity contraptionEntity)) return;
 		Contraption contraption = contraptionEntity.getContraption();

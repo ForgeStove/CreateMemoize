@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class FanProcessingStateMixin {
 	@WrapMethod(method = "canProcess")
 	private static boolean cachedCanProcess(ItemEntity entity, FanProcessingType type, Operation<Boolean> original) {
-		if (!CM.serverConfig.create.fanProcessingTimer) {
+		if (!CM.serverConfig.kinetics.fanProcessingTimer) {
 			FanProcessingStates.flush(entity);
 			return original.call(entity, type);
 		}
@@ -24,7 +24,7 @@ public abstract class FanProcessingStateMixin {
 	}
 	@WrapMethod(method = "decrementProcessingTime")
 	private static int cachedDecrement(ItemEntity entity, FanProcessingType type, Operation<Integer> original) {
-		if (!CM.serverConfig.create.fanProcessingTimer) {
+		if (!CM.serverConfig.kinetics.fanProcessingTimer) {
 			FanProcessingStates.flush(entity);
 			return original.call(entity, type);
 		}

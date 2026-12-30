@@ -26,7 +26,7 @@ public abstract class GenericItemEmptyingMixin {
 		Level level,
 		Operation<Optional<RecipeHolder<?>>> original
 	) {
-		if (!CM.serverConfig.create.emptyingRecipeCache) return original.call(type, input, level);
+		if (!CM.serverConfig.recipes.emptyingRecipeCache) return original.call(type, input, level);
 		return RecipeLookupCache.find(type, input, level, original);
 	}
 }
